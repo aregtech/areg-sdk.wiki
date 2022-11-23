@@ -6,3 +6,26 @@
 **AREG SDK** is an interface-centric real-time asynchronous communication engine to enable distributed- and [mist-](https://csrc.nist.gov/publications/detail/sp/500-325/final)computing, where connected Things interact and provide services as if they act like thin distributed servers. The communication engine of AREG SDK is based on Object Remote Procedure Call (ORPC) protocol.
 
 The Wiki pages are detailed descriptions of AREG SDK framework, examples and tools.
+
+## Table of content ![](https://github.com/aregtech/areg-sdk/raw/master/docs/img/pin.svg)
+
+1. [Preprocessor directives](#how-to-use-preprocessor-directives)
+2. [Compile codes](#how-to-compile)
+    - [Linux build](#linux-build)
+    - [Windows build](#windows-build)
+    - [CMake build](#cmake-build)
+    - [Make build](#make-build)
+    - [Visual Studio Code build](#visual-studio-code-build)
+    - [Microsoft Visual Studio Build](#microsoft-visual-studio-build)
+    - [Eclipse build](#eclipse-build)
+    - [Other POSIX builds](#other-posix-builds)
+3. [Debug examples in IDE](#how-to-debug-in-ide)
+    - [Debug in Visual Studio Code](#debug-with-visual-studio-code)
+    - [Debug in Microsoft Visual Studio](#debug-with-microsoft-visual-studio)
+    - [Debug in Eclipse](#debug-with-eclipse)
+4. [Create a new project](#how-to-create-a-new-project)
+5. [Integrate in a project](#how-to-integrate-in-a-project)
+6. [Logging and tracing](#how-to-use-logging)
+    - [Enable logging](#enable-logging)
+    - [Configure logging](#configure-logging)
+7. [Multicast router](#how-to-use-multicast-router)
