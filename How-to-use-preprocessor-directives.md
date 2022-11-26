@@ -1,6 +1,6 @@
 AREG SDK uses a few preprocessor defined symbols to set to compile framework and applications.
 
-## Preprocessor defined symbols
+# Preprocessor defined symbols
 
 The list of preprocessor defined symbols:
 | Preprocessor | Description and meaning |
