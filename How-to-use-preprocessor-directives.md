@@ -22,7 +22,7 @@ The preprocessor defined symbols are set:
 
 Bellow is a quick description of preprocessor directives and settings.
 
-### POSIX define
+## POSIX define
 
 The **POSIX** define (same as **_POSIX**) is set to compile the **AREG Framework** sources with _POSIX API_ and it is compiler dependent. The **POSIX** define is set for all compilers, except _Microsoft Visual C++_, which is compiling sources with _Win32 API_. The define is set either direct or indirect via user configuration file. The preprocessor directives **POSIX** and **WINDOWS** are mutually excluded, and only one should be set.
 
