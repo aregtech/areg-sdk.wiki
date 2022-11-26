@@ -56,7 +56,9 @@ In _Visual Studio Code_ the sources are compiled using `cmake` and `CMakeLists.t
 In **Eclipse** the **POSIX** (same as __POSIX_) preprocessor define is set directly in each project settings: select a project in `Project explorer` ==> mouse right click ==> in pop-up menu select `Properties` ==> `C/C++ Build` ==> `Settings` as it is show in the screenshot:
 
 <div>
-<img align="center" src="https://user-images.githubusercontent.com/49253642/203653316-1ce15b88-bdfb-4b22-8098-57fc41b95dcc.png" alt="Preprocessor defined symbols in Eclipse" width="50%" height="50%"/><br/><br/>
+<!-- img align="center" src="https://user-images.githubusercontent.com/49253642/203653316-1ce15b88-bdfb-4b22-8098-57fc41b95dcc.png" alt="Preprocessor defined symbols in Eclipse" width="50%" height="50%"/ -->
+<img align="center" src="https://raw.githubusercontent.com/aregtech/aregtech/main/wiki/areg-sdk/define/eclipse-posix.png" alt="Preprocessor defined symbols in Eclipse" width="50%" height="50%"/>
+<br/><br/>
 </div>
 
 ## WINDOWS define
@@ -131,7 +133,9 @@ Config := Debug
 In _Microsoft Visual Studio_ the various build configurations are set in the [areg-sdk.sln](https://github.com/aregtech/areg-sdk/blob/master/areg-sdk.sln) file. When open `areg-sdk.sln` file, the developer should select the configuration in _Configuration Manager_ or in the Toolbar:
 <br/>
 <div>
-<img align="center" src="https://user-images.githubusercontent.com/49253642/204082843-7838d732-db55-4547-8909-7f0c476c9e13.png" alt="Select configuration in Microsoft Visual Studio" /><br/><br/>
+<!-- img align="center" src="https://user-images.githubusercontent.com/49253642/204082843-7838d732-db55-4547-8909-7f0c476c9e13.png" alt="Select configuration in Microsoft Visual Studio" / -->
+<img align="center" src="https://raw.githubusercontent.com/aregtech/aregtech/main/wiki/areg-sdk/define/msvc-debug-toolbar.png" alt="Select configuration in Microsoft Visual Studio" />
+<br/><br/>
 </div>
 
 Another way is to use `cmake` in _Microsoft Visual Studio_. In this case the Debug (**DEBUG** define) and Release (**NDEBUG** define) configurations are set in the same way as it is described in the [DEBUG and NDEBUG build in `cmake`](#debug-and-ndebug-build-in-cmake).
@@ -145,7 +149,9 @@ In _Visual Studio Code_ the Debug (**DEBUG** define) and Release (**NDEBUG** def
 In _Eclipse_ the Debug (**DEBUG** define) and Release (**NDEBUG** define) configurations are set in the project files (`.project`). To switch between configurations use the _Configuration Manager_: select a project ==> mouse right click ==> select _Build Configurations_ in pop-up menu ==> either switch configurations via _Set Active_ menu or click _Manage..._ menu to open _Configuration Manager_ and set active the desired configuration:
 <br/>
 <div>
-<img align="center" src="https://user-images.githubusercontent.com/49253642/204092265-439ea9d0-c167-441b-952b-6e823e0d5dcb.png" alt="Eclipse project Configuration Manager" /><br/><br/>
+<!-- img align="center" src="https://user-images.githubusercontent.com/49253642/204092265-439ea9d0-c167-441b-952b-6e823e0d5dcb.png" alt="Eclipse project Configuration Manager" / -->
+<img align="center" src="https://raw.githubusercontent.com/aregtech/aregtech/main/wiki/areg-sdk/define/eclipse-manage-configuration.png" alt="Eclipse project Configuration Manager" />
+<br/><br/>
 </div>
 
 ## `EXP_AREG_DLL` and `EXP_AREG_LIB` defines
@@ -202,7 +208,9 @@ Otherwise, if compile as a _static_ library, it should be specified `EXP_AREG_LI
 Another way to change the preprocessor define symbol or library type, use the project _Property_ in _Microsoft Visual Studio_: select the _areg_ project ==> mouse right click ==> select _Properties_ menu in popup menu ==> _Configuration Properties_ ==> _General_ ==> _Configuration Type_. Here select either `Dynamic Library (.dll)` or `Static Library (.lib)`. Change the preprocessor define symbols in _C/C++ _ ==> _Preprocessor_ as it is show in screenshot of _Project Property_ dialog:
 <br/>
 <div>
-<img align="center" src="https://user-images.githubusercontent.com/49253642/204106746-7d2dd0ae-af5a-4e7d-a0d6-60e4e3ddeb77.png" alt="Project property" width="50%" height="50%" /><br/><br/>
+<!-- img align="center" src="https://user-images.githubusercontent.com/49253642/204106746-7d2dd0ae-af5a-4e7d-a0d6-60e4e3ddeb77.png" alt="MSVS Project property" width="50%" height="50%" / -->
+<img align="center" src="https://raw.githubusercontent.com/aregtech/aregtech/main/wiki/areg-sdk/define/msvc-property-preprocessor.png" alt="MSVS Project property" width="50%" height="50%" />
+<br/><br/>
 </div>
 
 If in _Microsoft Visual Studio_ compile codes using `cmake`, defines are set in the same way as described in [**EXP_AREG_DLL** and **EXP_AREG_LIB** in `cmake`](#exp_areg_dll-and-exp_areg_lib-in-cmake) chapter, i.e. dependent on `areg` library type.
@@ -215,12 +223,16 @@ In _Visual Studio Code_ the **EXP_AREG_DLL** and **EXP_AREG_LIB** preprocessor d
 
 In _Eclipse_ the **EXP_AREG_DLL** (same is __EXP_AREG_DLL_) and **EXP_AREG_LIB** (same is __EXP_AREG_LIB_) preprocessor define symbols set directly in the `areg` project: select _areg_ project ==> mouse right click ==> select _Properties_ in the popup menu ==> _C/C++ Build_ ==> _Settings_ ==> _Tool Settings_:
 <div>
-<img align="center" src="https://user-images.githubusercontent.com/49253642/204107260-84b4fb2c-9c23-4296-81d7-84e81b13287a.png" alt="Project property" width="50%" height="50%" /><br/><br/>
+<!-- img align="center" src="https://user-images.githubusercontent.com/49253642/204107260-84b4fb2c-9c23-4296-81d7-84e81b13287a.png" alt="Eclipse Project Preprocessor Settings" width="50%" height="50%" / -->
+<img align="center" src="https://raw.githubusercontent.com/aregtech/aregtech/main/wiki/areg-sdk/define/eclipse-property-preprocessor.png" alt="Eclipse Project Preprocessor Settings" width="50%" height="50%" />
+<br/><br/>
 </div>
 
 The library type can be changed in the _Build Artifact_ tab of the same dialog. In this example, `areg` project is compiled as a static library with extension `a` and prefix `lib`, i.e. on output in file system it has name `libareg.a`
 <div>
-<img align="center" src="https://user-images.githubusercontent.com/49253642/204107354-278ae20b-4cfe-41df-b6ed-44032c48a39a.png" alt="Project property" width="50%" height="50%" /><br/><br/>
+<!-- img align="center" src="https://user-images.githubusercontent.com/49253642/204107354-278ae20b-4cfe-41df-b6ed-44032c48a39a.png" alt="Eclipse Project build artifact" width="50%" height="50%" / -->
+<img align="center" src="https://raw.githubusercontent.com/aregtech/aregtech/main/wiki/areg-sdk/define/eclipse-property-build_artifact.png" alt="Eclipse Project build artifact" width="50%" height="50%" />
+<br/><br/>
 </div>
 
 **ENABLE_TRACES**
