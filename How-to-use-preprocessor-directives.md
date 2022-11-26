@@ -24,48 +24,46 @@ Bellow is a quick description of preprocessor directives and settings.
 
 ### POSIX define
 
-The **POSIX** define is set to compile the sources with _POSIX API_, which is used in all cases except compilation with _Microsoft Visual C++_. The define is set either direct or indirect via user configuration file. 
+The **POSIX** define (same as **_POSIX**) is set to compile the **AREG Framework** sources with _POSIX API_ and it is compiler dependent. The **POSIX** define is set for all compilers, except _Microsoft Visual C++_, which is compiling sources with _Win32 API_. The define is set either direct or indirect via user configuration file. The preprocessor directives **POSIX** and **WINDOWS** are mutually excluded, and only one should be set.
 
-#### POSIX with `Eclipse` IDE
+#### POSIX build in `cmake`
 
-In **Eclipse** IDE the **POSIX** (same as __POSIX_) preprocessor define symbol is set directly in each project property, which is accessible if perform following steps: select a project in `Project explorer` ==> mouse right click ==> in pop-up menu select `Properties` ==> `C/C++ Build` ==> `Settings` as it is show in the screenshot:
-
-<img align="center" src="https://user-images.githubusercontent.com/49253642/203653316-1ce15b88-bdfb-4b22-8098-57fc41b95dcc.png" alt="Preprocessor defined symbols in Eclipse" style="width:50%;height:50%"/><br/><br/>
-
-#### POSIX with `cmake` tool
-
-For `cmake` the **POSIX** preprocessor define symbol is set indirectly when select compiler in [user.cmkae](https://github.com/aregtech/areg-sdk/blob/master/conf/cmake/user.cmake) file. Except _Microsoft VIsual C++_ compiler, for all compilers it is set _POSIX_:
+For `cmake` the **POSIX** preprocessor define is set indirectly when compiler in [user.cmkae](https://github.com/aregtech/areg-sdk/blob/master/conf/cmake/user.cmake) file is specified:
 ```cmake
 # Set the compiler toolset here.
 # Set full path if compiler cannot call from command line.
 set(CToolset "gcc")
 set(CppToolset "g++")
 ```
+These are identical settings for `CMAKE_C_COMPILER` and `CMAKE_CXX_COMPILER` variables.
 
-The `CMakeLists.txt` are used when compile with _Visual Studio Code_ or _Microsoft Visual Studio_.
+#### POSIX build in `make`
 
-#### POSIX with `make` tool
-For `make` currently only **POSIX** preprocessor define symbol is set. It is set indirectly in [user.mk](https://github.com/aregtech/areg-sdk/blob/master/conf/make/user.mk) file:
-```make
-# ###########################################################################
-# Toolchain
-# ###########################################################################
+For `make` currently only **POSIX** preprocessor define is set, because _Microsoft Visual C++_ in `Makefile` is not supported yet.
 
-# Modify the 'Toolset' to change compiler
-# Example:
-# Toolset      := clang++-13
-Toolset      := g++
-CrossCompile :=
-```
-> 💡 Do not use MS Visual C++ compiler to compile with `make`. Currently it is not supported.
+#### POSIX build in `Microsoft Visual Studio`
 
-----
-**I stopped here**
+In _Microsoft Visual Studio_ _POSIX_ preprocessor define is set only if instead of native _solution_ and _project_ files, compile sources using `cmake` and `CMakeList.txt`. The **POSIX** preprocessor define is set in same way as in [`cmake` build](#posix-build-in-cmake) and depends on selected compiler in [user.cmkae](https://github.com/aregtech/areg-sdk/blob/master/conf/cmake/user.cmake).
 
-#### POSIX with `Microsoft Visual Studio`
+#### POSIX build in `Visual Studio Code`
 
+In _Visual Studio Code_ the sources are compiled using `cmake` and `CMakeList.txt`. The **POSIX** preprocessor define is set in same way as in [`cmake` build](#posix-build-in-cmake) and depends on selected compiler in [user.cmkae](https://github.com/aregtech/areg-sdk/blob/master/conf/cmake/user.cmake).
 
-The **POSIX** and **WINDOWS** defined symbols indicate whether the projects are compile with _POSIX_ or _Win32_ API. The **WINDOWS** defined symbols should be set only if compile with **Microsoft Visual C++** compiler. In all other cases it should be **POSIX**. The **POSIX** and **WINDOWS** defined symbols are either set directly in the project settings of indirectly in user configuration files. 
+#### POSIX in `Eclipse`
+
+In **Eclipse** the **POSIX** (same as __POSIX_) preprocessor define is set directly in each project settings: select a project in `Project explorer` ==> mouse right click ==> in pop-up menu select `Properties` ==> `C/C++ Build` ==> `Settings` as it is show in the screenshot:
+
+<img align="center" src="https://user-images.githubusercontent.com/49253642/203653316-1ce15b88-bdfb-4b22-8098-57fc41b95dcc.png" alt="Preprocessor defined symbols in Eclipse" style="width:50%;height:50%"/><br/><br/>
+
+### WINDOWS define
+
+The **WINDOWS** define (same as **_WINDOWS**) is set to compile the **AREG Framework** sources with _Win32 API_ and it is compiler dependent. The **WINDOWS** define is set only if sources are compiled with _Microsoft Visual C++_ compiler, in all other cases avoid define **WINDOWS**. The preprocessor directives **WINDOWS** and **POSIX** are mutually excluded, and only one should be set.
+
+-----------
+
+I'm here....
+
+The **POSIX** and **WINDOWS** defined symbols indicate whether the projects are compile with _POSIX_ or _Win32_ API. The **WINDOWS** defined symbols should be set only if compile with **Microsoft Visual C++** compiler. In all other cases it should be **POSIX**. The **WINDOWS** and **POSIX** defined symbols are either set directly in the project settings of indirectly in user configuration files. 
 
 In **Microsoft Visual Studio** IDE only the _WINDOWS_ (identical to __WINDOWS_) preprocessor define is set in [project.props](https://github.com/aregtech/areg-sdk/blob/master/conf/msvc/project.props) file and used by all projects to compile with _Microsoft Visual C++_ compiler.
 ```xml
