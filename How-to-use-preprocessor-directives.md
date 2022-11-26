@@ -55,9 +55,11 @@ In _Visual Studio Code_ the sources are compiled using `cmake` and `CMakeLists.t
 
 In **Eclipse** the **POSIX** (same as __POSIX_) preprocessor define is set directly in each project settings: select a project in `Project explorer` ==> mouse right click ==> in pop-up menu select `Properties` ==> `C/C++ Build` ==> `Settings` as it is show in the screenshot:
 
-<img align="center" src="https://user-images.githubusercontent.com/49253642/203653316-1ce15b88-bdfb-4b22-8098-57fc41b95dcc.png" alt="Preprocessor defined symbols in Eclipse" style="width:50%;height:50%"/><br/><br/>
+<div>
+<img align="center" src="https://user-images.githubusercontent.com/49253642/203653316-1ce15b88-bdfb-4b22-8098-57fc41b95dcc.png" alt="Preprocessor defined symbols in Eclipse" style="width:25%;height:25%"/><br/><br/>
+</div>
 
-### WINDOWS define
+## WINDOWS define
 
 The **WINDOWS** define (same as **_WINDOWS**) is set to compile the **AREG Framework** sources with _Win32 API_ and it is compiler dependent. The **WINDOWS** define is set only if sources are compiled with _Microsoft Visual C++_ compiler, in all other cases avoid define **WINDOWS**. The preprocessor define symbols **WINDOWS** and **POSIX** are mutually excluded, and only one should be set.
 
@@ -101,7 +103,44 @@ In _Visual Studio Code_ the sources are compiled using `cmake` and `CMakeLists.t
 
 Currently **WINDOWS** build in Eclipse is not supported.
 
-**DEBUG and NDEBUG directives**
+## DEBUG and NDEBUG defines
+
+The **DEBUG** and **NDEBUG** preprocessor define symbols are mutually excluding. They specify configuration build of source codes. By specifying **DEBUG** preprocessor define the sources are compiled with Debug (with no optimizations) configuration. By specifying **NDEBUG** preprocessor define the sources are compiled with Release (with optimizations) configuration.
+
+#### DEBUG and NDEBUG build in `cmake`
+
+In `cmake` the **DEBUG** and **NEBUG** preprocessor defines are set when specify the value of `Config` variable in [user.cmake](https://github.com/aregtech/areg-sdk/blob/master/conf/cmake/user.cmake) file:
+```cmake
+# Set build configuration here.
+# Set "Debug" for debug and "Release" for release build
+set(Config "Debug")
+# set(Config "Release")
+```
+
+#### DEBUG and NDEBUG build in `make`
+In `make` the **DEBUG** and **NDEBUG** preprocessor defines are set when specify the value of `Config` variable in [user.mk](https://github.com/aregtech/areg-sdk/blob/master/conf/make/user.mk) file:
+```make
+# Modify the 'Config' to change the Configuration
+# This sets "Release" or "Debug" configuration of builds
+Config := Debug
+# Config := Release
+```
+
+#### DEBUG and NDEBUG build in `Microsoft Visual Studio`
+
+In _Microsoft Visual Studio_ the various build configurations are set in the [areg-sdk.sln](https://github.com/aregtech/areg-sdk/blob/master/areg-sdk.sln) file. When open `areg-sdk.sln` file, the developer should select the configuration in _Configuration Manager_ or in the Toolbar:
+<br/>
+<div>
+<img align="center" src="https://user-images.githubusercontent.com/49253642/204082843-7838d732-db55-4547-8909-7f0c476c9e13.png" alt="Select configuration in Microsoft Visual Studio"/><br/><br/>
+</div>
+
+Another way is to use `cmake` in _Microsoft Visual Studio_. In this case the Debug (**DEBUG** define) and Release (**NDEBUG** define) configurations are set in the same way as it is described in the [DEBUG and NDEBUG build in `cmake`](#debug-and-ndebug-build-in-cmake).
+
+#### DEBUG and NDEBUG build in `Visual Studio Code`
+
+In _Visual Studio Code_ the Debug (**DEBUG** define) and Release (**NDEBUG** define) configurations are set in the same way as it is described in the [DEBUG and NDEBUG build in `cmake`](#debug-and-ndebug-build-in-cmake).
+
+#### DEBUG and NDEBUG build in `Eclipse`
 
 The _DEBUG_ and _NDEBUG_ directives indicate the build configuration. In `user.cmake` this setting is set by `set(Config "Debug")` and in `user.mk` file it is set by `Config := Debug`.
  
