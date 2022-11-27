@@ -301,12 +301,12 @@ In _Visual Studio Code_ the **IMP_AREG_DLL** and **IMP_AREG_LIB** preprocessor d
 
 In _Eclipse_ the **IMP_AREG_DLL** (same is __IMP_AREG_DLL_) and **IMP_AREG_LIB** (same is __IMP_AREG_LIB_) preprocessor define symbols set directly in the `areg` project: select a project that uses _AREG Framework_ ==> mouse right click ==> select _Properties_ in the popup menu ==> _C/C++ Build_ ==> _Settings_ ==> _Tool Settings_:
 <div>
-<img align="center" src="https://raw.githubusercontent.com/aregtech/aregtech/main/wiki/areg-sdk/define/eclipse-mcrouter-property-tool_settings.png" alt="Eclipse Project Preprocessor Tool Settings" width="50%" height="50%" />
+<img align="center" src="https://raw.githubusercontent.com/aregtech/aregtech/main/wiki/areg-sdk/define/eclipse-mcrouter-property-tool_settings-preprocessor.png" alt="Eclipse Project Tool Settings to set Preprocessor defines" width="50%" height="50%" />
 <br/><br/>
 </div>
 Then the project should be linked with the library. In the same dialog should specify the `areg` library. In this example, the application `mcrouter` is linked with static `areg` library: 
 <div>
-<img align="center" src="https://raw.githubusercontent.com/aregtech/aregtech/main/wiki/areg-sdk/define/eclipse-mcrouter-property-tool_settings.png" alt="Eclipse Project Preprocessor Tool Settings" width="50%" height="50%" />
+<img align="center" src="https://raw.githubusercontent.com/aregtech/aregtech/main/wiki/areg-sdk/define/eclipse-mcrouter-property-tool_settings-link.png" alt="Eclipse Project Tool Settings to Link libraries" width="50%" height="50%" />
 <br/><br/>
 </div>
 
