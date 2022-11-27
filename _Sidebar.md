@@ -1,3 +1,2 @@
-this is a slidebar
-Type some text
-make some experiments
+this is a slidebar<br/>
+Type some text to make experiments.
