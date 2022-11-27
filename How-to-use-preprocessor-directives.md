@@ -312,5 +312,29 @@ Then the project should be linked with the library. In the same dialog should sp
 
 ## `ENABLE_TRACES` define
 
-This preprocessor directive is directly set and it indicates whether the sources are compiled with enabled or disabled logs. If logs are enabled, i.e. the sources are compile with `ENABLE_TRACES` option, the sources are contain logs that can be used to log messages. Otherwise, the logs are not included in the builds and application will not log messages.
+The `ENABLE_TRACES` preprocessor define symbol is used to indicate whether the binaries should be compiled with enabled logging or not. If this define is not set, the application will make no logs. Otherwise, the developer can configure [`log.init`](https://github.com/aregtech/areg-sdk/blob/master/framework/areg/resources/log.init) file to have logs during runtime.
 
+The `ENABLE_TRACES` preprocessor define symbols are set in the user configuration files.
+
+1. In `cmake`, it is defined in the [`user.cmake`](https://github.com/aregtech/areg-sdk/blob/master/conf/cmake/user.cmake#L30) file:
+```cmake
+# Set user or project specific defines here or keep empty.
+# By default it is compile with enabled logging --> "-DENABLE_TRACES"
+set(UserDefines "-DENABLE_TRACES")
+```
+2. In `make`, it is defined in the [`user.mk`](https://github.com/aregtech/areg-sdk/blob/master/conf/make/user.mk#L77) file:
+```make
+# User can set specific preprocessor define symbols.
+# The 'ENABLE_TRACES' enables logs in the binaries.
+UserDefines     := -DENABLE_TRACES
+```
+3. In _Microsoft Visual Studio_ it is defined in the [`user.props`](https://github.com/aregtech/areg-sdk/blob/master/conf/msvc/user.props#L48) file:
+```xml
+<!-- ****************************************************************************************************************************** -->
+<!-- Add user preprocessor defines here for Debug and Release builds to set for all projects. By default there are 2 defines:       -->
+<!-- ENABLED_TRACES 	: enable compilation with logging; remove if no logging required.                                           -->
+<UserPreprocessorDefines Condition="'$(ConfigShortName)'=='Debug'">ENABLE_TRACES;</UserPreprocessorDefines>
+<UserPreprocessorDefines Condition="'$(ConfigShortName)'=='Release'">ENABLE_TRACES;</UserPreprocessorDefines>
+```
+4. In _Visua Studio Code_ it is defined in the same way as for `cmake`.
+5. In _Eclipse_ it is defined in the Preprocessor section of project Property.
