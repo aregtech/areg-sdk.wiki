@@ -9,6 +9,9 @@ The Wiki pages are detailed descriptions of AREG SDK framework, examples and too
 
 ## Table of content ![](https://github.com/aregtech/areg-sdk/raw/master/docs/img/pin.svg)
 
+
+> 💡 Do not click on the links of the *Table of Content*. They do not work yet. Just reserved as a placeholder 🙂
+
 1. [Preprocessor directives](#how-to-use-preprocessor-directives)
 2. [Compile codes](#how-to-compile)
     - [Linux build](#linux-build)
