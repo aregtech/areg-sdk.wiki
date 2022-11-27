@@ -156,21 +156,23 @@ In _Eclipse_ the Debug (**DEBUG** define) and Release (**NDEBUG** define) config
 
 ## `EXP_AREG_DLL` and `EXP_AREG_LIB` defines
 
-The **EXP_AREG_DLL** and **EXP_AREG_LIB** preprocessor define symbols are relevant only to AREG Framework, and set depending whether the framework is compiled as a _shared_ or _static_ library. These defines are required to export symbols in of shared library, so that the target executable can import classes and functions properly. The define symbols are either set directly in projects of indirect when specify the library type in configuration file. The **EXP_AREG_DLL** and **EXP_AREG_LIB** preprocessor defines are mutually excluded and only one should be set.
+The **EXP_AREG_DLL** and **EXP_AREG_LIB** preprocessor define symbols are relevant only to _AREG Framework_, and are set depending whether the framework is compiled as a _shared_ or _static_ library. These defines are required to export symbols, so that the target executable can import classes and functions properly. The define symbols are set either directly in the `areg` project or indirect when specify the library type in configuration file. The **EXP_AREG_DLL** and **EXP_AREG_LIB** preprocessor defines are mutually excluded and only one should be set.
+
+> 💡 Identical to **EXP_AREG_DLL** and **EXP_AREG_LIB** there are preprocessor defines **EXPORT_SHARED_SYMBOLS** and **EXPORT_STATIC_SYMBOLS** that may meet in configurations of the projects.
 
 #### EXP_AREG_DLL and EXP_AREG_LIB in `cmake`
 
-In `cmake` the **EXP_AREG_DLL** and **EXP_AREG_LIB** preprocessor define symbols are set indirectly when specify the AREG Framework type in the [user.cmake](https://github.com/aregtech/areg-sdk/blob/master/conf/cmake/user.cmake) file:
+In `cmake` the **EXP_AREG_DLL** and **EXP_AREG_LIB** preprocessor define symbols are set indirectly when specify the _AREG Framework_ type in the [user.cmake](https://github.com/aregtech/areg-sdk/blob/master/conf/cmake/user.cmake#L12) file:
 ```cmake
 # Set the AREG library type to compile.
 # Set "static" for static and "shared" for shared library
 set(areg "shared")
 ```
-In this example, the AREG Framework is compiled as a _shared_ library, so that the configuration automatically sets **EXP_AREG_DLL** define. In case of _static_ library, the configuration sets **EXP_AREG_LIB**. The **EXP_AREG_DLL** and **EXP_AREG_LIB** preprocessor defines are mutually excluded.
+In this example, the _AREG Framework_ is compiled as a _shared_ library, so that the configuration automatically sets **EXP_AREG_DLL** define. In case of _static_ library, the configuration sets **EXP_AREG_LIB**. The **EXP_AREG_DLL** and **EXP_AREG_LIB** preprocessor defines are mutually excluded.
 
 #### EXP_AREG_DLL and EXP_AREG_LIB in `make`
 
-In `make` the **EXP_AREG_DLL** and **EXP_AREG_LIB** preprocessor define symbols are set indirectly when specify the AREG Framework type in the [user.mk](https://github.com/aregtech/areg-sdk/blob/master/conf/make/user.mk) file:
+In `make` the **EXP_AREG_DLL** and **EXP_AREG_LIB** preprocessor define symbols are set indirectly when specify the AREG Framework type in the [user.mk](https://github.com/aregtech/areg-sdk/blob/master/conf/make/user.mk#L41) file:
 ```make
 # Target settings. Modify 'areg' to the compile target build
 # This compiles areg framework either as "static" or "shared" library
@@ -181,7 +183,7 @@ In this example, the AREG Framework is compiled as a _shared_ library, so that t
 
 #### EXP_AREG_DLL and EXP_AREG_LIB in `Microsoft Visual Studio`
 
-In _Microsoft Visual Studio_ the **EXP_AREG_DLL** and **EXP_AREG_LIB** preprocessor define symbols are set directly if compiled using `areg-sdk.sln` solution file or indirectly if compile using `cmake`.
+In _Microsoft Visual Studio_ the **EXP_AREG_DLL** and **EXP_AREG_LIB** preprocessor define symbols are set directly in `areg` project if compiled using `areg-sdk.sln` solution file or indirectly if compile using `cmake`.
 
 The direct define is set in the [areg.vcxproj](https://github.com/aregtech/areg-sdk/blob/master/framework/areg.vcxproj#L21) file and in case of _shared_ library, as it is in this example, it should be in combination with the `_USRDLL` preprocessor define.
 ```xml
@@ -205,6 +207,8 @@ Otherwise, if compile as a _static_ library, it should be specified `EXP_AREG_LI
   <PreprocessorDefinitions>$(ProjectCommonDefines);_LIB;EXP_AREG_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
 </ClCompile>
 ```
+> 💡 Identical to `IMP_AREG_DLL` is `IMPORT_SHARED_SYMBOLS`, and identical to `IMP_AREG_LIB` is `IMPORT_STATIC_SYMBOLS`.
+
 Another way to change the preprocessor define symbol or library type, use the project _Property_ in _Microsoft Visual Studio_: select the _areg_ project ==> mouse right click ==> select _Properties_ menu in popup menu ==> _Configuration Properties_ ==> _General_ ==> _Configuration Type_. Here select either `Dynamic Library (.dll)` or `Static Library (.lib)`. Change the preprocessor define symbols in _C/C++ _ ==> _Preprocessor_ as it is show in screenshot of _Project Property_ dialog:
 <br/>
 <div>
@@ -213,11 +217,11 @@ Another way to change the preprocessor define symbol or library type, use the pr
 <br/><br/>
 </div>
 
-If in _Microsoft Visual Studio_ compile codes using `cmake`, defines are set in the same way as described in [**EXP_AREG_DLL** and **EXP_AREG_LIB** in `cmake`](#exp_areg_dll-and-exp_areg_lib-in-cmake) chapter, i.e. dependent on `areg` library type.
+If in _Microsoft Visual Studio_ compile codes using `cmake`, defines are set in the same way as described in [**EXP_AREG_DLL** and **EXP_AREG_LIB** in `cmake`](#exp_areg_dll-and-exp_areg_lib-in-cmake) chapter, i.e. it depends on `areg` library type.
 
 #### EXP_AREG_DLL and EXP_AREG_LIB in `Visual Studio Code`
 
-In _Visual Studio Code_ the **EXP_AREG_DLL** and **EXP_AREG_LIB** preprocessor define symbols are set in the same way as described in [**EXP_AREG_DLL** and **EXP_AREG_LIB** in `cmake`](#exp_areg_dll-and-exp_areg_lib-in-cmake) chapter, i.e. dependent on `areg` library type.
+In _Visual Studio Code_ the **EXP_AREG_DLL** and **EXP_AREG_LIB** preprocessor define symbols are set in the same way as described in [**EXP_AREG_DLL** and **EXP_AREG_LIB** in `cmake`](#exp_areg_dll-and-exp_areg_lib-in-cmake) chapter, i.e. it depends on `areg` library type.
 
 #### EXP_AREG_DLL and EXP_AREG_LIB in `Eclipse`
 
@@ -235,7 +239,78 @@ The library type can be changed in the _Build Artifact_ tab of the same dialog. 
 <br/><br/>
 </div>
 
-**ENABLE_TRACES**
+## `IMP_AREG_DLL` and `IMP_AREG_LIB` defines
+
+The **IMP_AREG_DLL** and **IMP_AREG_LIB** preprocessor define symbols are relevant to applications that use _AREG Framework_, and does not have impact when compile _AREG Framework_ and are set depending whether the application is linked with a _shared_ or _static_ library of _AREG Framework_. These defines are required to import symbols from the framework library. The define symbols are either set directly in the application projects or indirect when specify the library type in configuration file. The **IMP_AREG_DLL** and **IMP_AREG_LIB** preprocessor defines are mutually excluded and only one should be set in the project. Before linking, the _AREG Framework_ should be compiled either as _shared_ or _static_ library, which is described in [previous chapter](#exp_areg_dll-and-exp_areg_lib-defines). 
+
+> 💡 Identical to **IMP_AREG_DLL** and **IMP_AREG_LIB** there are preprocessor defines **IMPORT_SHARED_SYMBOLS** and **IMPORT_STATIC_SYMBOLS** that may meet in configurations of the projects.
+
+#### IMP_AREG_DLL and IMP_AREG_LIB in `cmake`
+
+In `cmake` the **IMP_AREG_DLL** and **IMP_AREG_LIB** preprocessor define symbols are set indirectly when specify the _AREG Framework_ type in the [user.cmake](https://github.com/aregtech/areg-sdk/blob/master/conf/cmake/user.cmake#L12) file:
+```cmake
+# Set the AREG library type to compile.
+# Set "static" for static and "shared" for shared library
+set(areg "shared")
+```
+In this example, all applications are linked with shared library of _AREG Framework_, which will be compiled as a _shared_ library, so that, the **IMP_AREG_DLL** is a define for all application and the **EXP_AREG_DLL** is a define for the _AREG Framework_. In case of _static_ library, the **IMP_AREG_LIB** is a define for application and the **EXP_AREG_LIB** is for _AREG Framework_. The **IMP_AREG_DLL** and **IMP_AREG_LIB** preprocessor defines are mutually excluded.
+
+#### IMP_AREG_DLL and IMP_AREG_LIB in `make`
+
+In `make` the **IMP_AREG_DLL** and **IMP_AREG_LIB** preprocessor define symbols are set indirectly when specify the _AREG Framework_ type in the [user.mk](https://github.com/aregtech/areg-sdk/blob/master/conf/make/user.mk#L41) file:
+```make
+# Target settings. Modify 'areg' to the compile target build
+# This compiles areg framework either as "static" or "shared" library
+# areg   := static 
+areg    := shared
+```
+In this example, all applications are linked with shared library of _AREG Framework_, which will be compiled as a _shared_ library, so that, the **IMP_AREG_DLL** is a define for all application and the **EXP_AREG_DLL** is a define for the _AREG Framework_. In case of _static_ library, the **IMP_AREG_LIB** is a define for application and the **EXP_AREG_LIB** is for _AREG Framework_. The **IMP_AREG_DLL** and **IMP_AREG_LIB** preprocessor defines are mutually excluded.
+
+#### IMP_AREG_DLL and IMP_AREG_LIB in `Microsoft Visual Studio`
+
+In _Microsoft Visual Studio_ the **IMP_AREG_DLL** and **IMP_AREG_LIB** preprocessor define symbols are set directly in the applications (for example, the [`mcrouter`](https://github.com/aregtech/areg-sdk/blob/master/framework/mcrouter.vcxproj) if compiled using `areg-sdk.sln` solution file or indirectly if compile using `cmake`.
+
+As an example, the `mcrouter` uses the _AREG Framework_, so that it imports the symbols. The direct define is set in the [mcrouter.vcxproj](https://github.com/aregtech/areg-sdk/blob/master/framework/mcrouter.vcxproj#L21) file.
+```xml
+<PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+</PropertyGroup>
+...
+<ClCompile>
+  <PreprocessorDefinitions>IMPORT_SHARED_SYMBOLS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+</ClCompile>
+```
+> 💡 The `IMPORT_SHARED_SYMBOLS` is same as `IMP_AREG_DLL`.
+
+The [`ConfigurationType`](https://github.com/aregtech/areg-sdk/blob/master/framework/mcrouter.vcxproj#L14) tag of the _project_ file indicates that the binary is compiled as an application and the [`PreprocessorDefinitions`](https://github.com/aregtech/areg-sdk/blob/master/framework/mcrouter.vcxproj#L21) specifies the `IMPORT_SHARED_SYMBOLS` and `EXP_AREG_DLL` defines. Make sure that defines are set for both `Debug` and `Release` configuration builds.
+
+Another way to change the preprocessor define symbol to export symbols is to use the project _Property_ in _Microsoft Visual Studio_: select a project that uses _AREG Framework_ ==> mouse right click ==> select _Properties_ menu in popup menu ==> _Configuration Properties_ ==> _C/C++ _ ==> _Preprocessor_ as it is show in screenshot of _Project Property_ dialog:
+<br/>
+<div>
+<img align="center" src="https://raw.githubusercontent.com/aregtech/aregtech/main/wiki/areg-sdk/define/mcrouter-property-preprocessor.png" alt="MSVS Project preprocessor property" width="50%" height="50%" />
+<br/><br/>
+</div>
+
+If in _Microsoft Visual Studio_ compile codes using `cmake`, defines are set in the same way as described in [**IMP_AREG_DLL** and **IMP_AREG_LIB** in `cmake`](#imp_areg_dll-and-imp_areg_lib-in-cmake) chapter, i.e. it depends on the `areg` library type.
+
+#### IMP_AREG_DLL and IMP_AREG_LIB in `Visual Studio Code`
+
+In _Visual Studio Code_ the **IMP_AREG_DLL** and **IMP_AREG_LIB** preprocessor define symbols are set in the same way as described in [**IMP_AREG_DLL** and **IMP_AREG_LIB** in `cmake`](#imp_areg_dll-and-imp_areg_lib-in-cmake) chapter, i.e. in depends on `areg` library type.
+
+#### IMP_AREG_DLL and IMP_AREG_LIB in `Eclipse`
+
+In _Eclipse_ the **IMP_AREG_DLL** (same is __IMP_AREG_DLL_) and **IMP_AREG_LIB** (same is __IMP_AREG_LIB_) preprocessor define symbols set directly in the `areg` project: select a project that uses _AREG Framework_ ==> mouse right click ==> select _Properties_ in the popup menu ==> _C/C++ Build_ ==> _Settings_ ==> _Tool Settings_:
+<div>
+<img align="center" src="https://raw.githubusercontent.com/aregtech/aregtech/main/wiki/areg-sdk/define/eclipse-mcrouter-property-tool_settings.png" alt="Eclipse Project Preprocessor Tool Settings" width="50%" height="50%" />
+<br/><br/>
+</div>
+Then the project should be linked with the library. In the same dialog should specify the `areg` library. In this example, the application `mcrouter` is linked with static `areg` library: 
+<div>
+<img align="center" src="https://raw.githubusercontent.com/aregtech/aregtech/main/wiki/areg-sdk/define/eclipse-mcrouter-property-tool_settings.png" alt="Eclipse Project Preprocessor Tool Settings" width="50%" height="50%" />
+<br/><br/>
+</div>
+
+## `ENABLE_TRACES` define
 
 This preprocessor directive is directly set and it indicates whether the sources are compiled with enabled or disabled logs. If logs are enabled, i.e. the sources are compile with `ENABLE_TRACES` option, the sources are contain logs that can be used to log messages. Otherwise, the logs are not included in the builds and application will not log messages.
 
