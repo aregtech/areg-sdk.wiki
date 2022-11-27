@@ -12,10 +12,11 @@ The Wiki pages are detailed descriptions of AREG SDK framework, examples and too
 
 > 💡 Do not click on the links of the *Table of Content*. They do not work yet. Just reserved as a placeholder 🙂
 
-1. [Preprocessor directives](#how-to-use-preprocessor-directives)
-2. [Compile codes](#how-to-compile)
+1. [Preprocessor define symbols](#preprocessor-define-symbols)
+2. [Software build](#software-build)
     - [Linux build](#linux-build)
     - [Windows build](#windows-build)
+3. [Compile codes](#compile-codes)
     - [CMake build](#cmake-build)
     - [Make build](#make-build)
     - [Visual Studio Code build](#visual-studio-code-build)
