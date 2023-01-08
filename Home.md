@@ -12,7 +12,7 @@ The Wiki pages are detailed descriptions of AREG SDK framework, examples and too
 
 > 💡 Do not click on the links of the *Table of Content*. They do not work yet. Just reserved as a placeholder 🙂
 
-1. [Preprocessor define symbols](#preprocessor-define-symbols)
+1. [Preprocessor define symbols](https://github.com/aregtech/areg-sdk/wiki/01.-Preprocessor-define-symbols)
 2. [Software build](#software-build)
     - [Linux build](#linux-build)
     - [Windows build](#windows-build)
