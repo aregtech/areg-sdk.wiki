@@ -9,20 +9,18 @@ The Wiki pages are detailed descriptions of AREG SDK framework, examples and too
 
 ## Table of content ![](https://github.com/aregtech/areg-sdk/raw/master/docs/img/pin.svg)
 
+> 💡 The *Table of Content* contain only to the valid existing documents. The other documents are under construction. 
 
-> 💡 Do not click on the links of the *Table of Content*. They do not work yet. Just reserved as a placeholder 🙂
-
-1. [Preprocessor define symbols](https://github.com/aregtech/areg-sdk/wiki/01.-Preprocessor-define-symbols)
-2. [Software build](#software-build)
-    - [Linux build](#linux-build)
-    - [Windows build](#windows-build)
-3. [Compile codes](#compile-codes)
-    - [CMake build](#cmake-build)
-    - [Make build](#make-build)
-    - [Visual Studio Code build](#visual-studio-code-build)
-    - [Microsoft Visual Studio Build](#microsoft-visual-studio-build)
-    - [Eclipse build](#eclipse-build)
-    - [Other POSIX builds](#other-posix-builds)
+1. [Clone codes](https://github.com/aregtech/areg-sdk/wiki/01.-Clone-source-codes)
+2. [Software build](https://github.com/aregtech/areg-sdk/wiki/02.-Software-build)
+    - [Build with CMake](https://github.com/aregtech/areg-sdk/wiki/02.-Software-build#build-with-cmake)
+3. [Preprocessor define symbols](https://github.com/aregtech/areg-sdk/wiki/03.-Preprocessor-define-symbols)
+    - [POSIX define](https://github.com/aregtech/areg-sdk/wiki/03.-Preprocessor-define-symbols#posix-define)
+    - [Windows define](https://github.com/aregtech/areg-sdk/wiki/03.-Preprocessor-define-symbols#windows-define)
+    - [DEBUG and NDEBUG](https://github.com/aregtech/areg-sdk/wiki/03.-Preprocessor-define-symbols#debug-and-ndebug-defines)
+    - [EXP_AREG_DLL and EXP_AREG_LIB](https://github.com/aregtech/areg-sdk/wiki/03.-Preprocessor-define-symbols#exp_areg_dll-and-exp_areg_lib-defines)
+    - [IMP_AREG_DLL and IMP_AREG_LIB](https://github.com/aregtech/areg-sdk/wiki/03.-Preprocessor-define-symbols#imp_areg_dll-and-imp_areg_lib-defines)
+    - [ENABLE_TRACES](https://github.com/aregtech/areg-sdk/wiki/03.-Preprocessor-define-symbols#enable_traces-define)
 3. [Debug examples in IDE](#how-to-debug-in-ide)
     - [Debug in Visual Studio Code](#debug-with-visual-studio-code)
     - [Debug in Microsoft Visual Studio](#debug-with-microsoft-visual-studio)
