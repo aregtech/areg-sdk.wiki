@@ -11,9 +11,13 @@ The Wiki pages are detailed descriptions of AREG SDK framework, examples and too
 
 > 💡 The *Table of Content* contain only to the valid existing documents. The other documents are under construction. 
 
-1. [Clone codes](https://github.com/aregtech/areg-sdk/wiki/01.-Clone-source-codes)
+1. [Clone source codes](https://github.com/aregtech/areg-sdk/wiki/01.-Clone-source-codes)
+   - [Clone sources](https://github.com/aregtech/areg-sdk/wiki/01.-Clone-source-codes#clone-sources)
+   - [Content](https://github.com/aregtech/areg-sdk/wiki/01.-Clone-source-codes#content)
 2. [Software build](https://github.com/aregtech/areg-sdk/wiki/02.-Software-build)
-    - [Build with CMake](https://github.com/aregtech/areg-sdk/wiki/02.-Software-build#build-with-cmake)
+   - [Build with CMake](https://github.com/aregtech/areg-sdk/wiki/02.-Software-build#build-with-cmake-cmakeliststxt)
+   - [Build with Make](https://github.com/aregtech/areg-sdk/wiki/02.-Software-build#build-with-make-makefile)
+   - [Build with MSBuild](https://github.com/aregtech/areg-sdk/wiki/02.-Software-build#build-with-msbuild-areg-sdksln)
 3. [Preprocessor define symbols](https://github.com/aregtech/areg-sdk/wiki/03.-Preprocessor-define-symbols)
     - [POSIX define](https://github.com/aregtech/areg-sdk/wiki/03.-Preprocessor-define-symbols#posix-define)
     - [Windows define](https://github.com/aregtech/areg-sdk/wiki/03.-Preprocessor-define-symbols#windows-define)
