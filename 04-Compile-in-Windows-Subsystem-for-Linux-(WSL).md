@@ -122,7 +122,7 @@ cd areg-sdk
 
 Now you have sources and tools to compile AREG SDK. The detailed description of compiling AREG SDK using `make` and `cmake` tools are described in [02. Software build](https://github.com/aregtech/areg-sdk/wiki/02.-Software-build). Here are demonstrated only some examples:
 
-**Example 1:** Compile with `cmake`, `LLVM` compilersn and AREG extended features.
+**Example 1:** Make a build with `cmake`, `LLVM` compilers and AREG extended features.
 ```
 cmake -B ./build -DAREG_COMPILER_FAMILY=llvm -DAREG_BUILD_TYPE=Release -DAREG_ENABLE_EXT:BOOL=ON
 cmake --build build -j 8
@@ -130,59 +130,27 @@ cmake --build build -j 8
 
 When compilation finished, you should be able to run applications. For example, type in WSL Terminal this
 ```bash
-$ ~/projects/areg-sdk/product/build/llvm-clang++/linux-64-x86_64-release/bin/10_locservice.out
+~/projects/areg-sdk/product/build/llvm-clang++/linux-64-x86_64-release/bin/10_locservice.out
 ```
 You should see output like this:
 ```txt
 A Demo to demonstrate simple request, response and broadcast ...
 "Hello client [ TestServiceClient ]!", remain to process [ 36 ]
 "Hello client [ TestServiceClient ]!", remain to process [ 35 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 34 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 33 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 32 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 31 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 30 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 29 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 28 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 27 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 26 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 25 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 24 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 23 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 22 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 21 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 20 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 19 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 18 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 17 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 16 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 15 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 14 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 13 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 12 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 11 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 10 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 9 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 8 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 7 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 6 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 5 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 4 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 3 ]
-"Hello client [ TestServiceClient ]!", remain to process [ 2 ]
+...
 "Hello client [ TestServiceClient ]!", remain to process [ 1 ]
 "Hello client [ TestServiceClient ]!", remain to process [ 0 ]
 3702 ms passed. Model is unloaded, releasing resources to exit application ...
 Exit application, check the logs for details!
 ```
 
-**Example 2:** Make `Debug` build with `cmake`, `GCC` compilersn and AREG extended features.
+**Example 2:** Make a `Debug` build with `cmake`, `GCC` compilersand AREG extended features.
 ```batch
 cmake -B ./build -DAREG_COMPILER_FAMILY=gnu -DAREG_BUILD_TYPE=Debug -DAREG_ENABLE_EXT:BOOL=ON
 cmake --build build
 ```
 
-**Example 3:** Make `Debug` build with `make`, `LLVM` compilersn and AREG extended features.
+**Example 3:** Make a build with `make`, `GCC` compilers and AREG extended features.
 ```batch
-make AREG_COMPILER_FAMILY=llvm AREG_BUILD_TYPE=Debug AREG_ENABLE_EXT=1 -j 10
+make AREG_COMPILER_FAMILY=gnu AREG_ENABLE_EXT=1 -j 10
 ```
