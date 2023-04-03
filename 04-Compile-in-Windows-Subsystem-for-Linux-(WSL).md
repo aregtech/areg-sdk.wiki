@@ -48,7 +48,9 @@ sudo apt-get update | sudo apt-get upgrade
 ```
 You may fail running update. If so, follow next chapter.
 
-### If WSL failed to update
+---
+
+## Troubleshooting WSL update
 
 Follow this chapter, in case if you run `sudo apt-get update` in WSL and it fails with message like these:
 ```
@@ -94,7 +96,9 @@ sudo apt-get update | sudo apt-get upgrade
 
 You should now succeed to run updates. if not, try some [other](https://learn.microsoft.com/en-us/windows/wsl/troubleshooting#wsl-has-no-network-connectivity-once-connected-to-a-vpn) way to solve your problem.
 
-### Install build tools and packages
+---
+
+## Install build tools in WSL
 
 To compile the AREG SDK you should have C++ compilers, dependent libraries, Make and CMake packages in WSL. By default they are not existing. To install missed packages, type following command in WSL Terminal:
 ```batch
