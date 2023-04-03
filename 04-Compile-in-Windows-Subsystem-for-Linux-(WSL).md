@@ -8,9 +8,11 @@ The steps by step manual installation of WSL is described [here](https://learn.m
 
 ### Step 1: Update WSL
 
-You might want to update your current WSL version to the latest. Open Windows Terminal and type this in command line:
+You might want to update your current WSL version to the latest. Open Windows Terminal and type this in command line to use WSL2 version:
 ```batch
 wsl --install --web-download
+wsl --set-default-version 2
+
 ```
 
  ### Step 2: Install 
