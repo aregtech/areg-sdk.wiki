@@ -1,0 +1,1 @@
+[AREG SDK](https://github.com/aregtech/areg-sdk/) contains integrated and powerful logging module, which can be used by any application.
