@@ -1,18 +1,28 @@
-The Windows users still can compile the code under Linux using **WSL** (Windows Subsystem for Linux). Here we describe step by step WSL setup and compilation.
+## Introduction
+
+The Windows Subsystem for Linux (WSL) is a feature that allows developers to install and use Linux applications, utilities, and command-line tools directly on Windows machines running Windows 10 version 2004 and higher. This means that developers can use popular Linux distributions such as Ubuntu, OpenSUSE, Kali, Debian, and Arch Linux without having to switch between operating systems or set up a virtual machine.
+
+Assuming that you have already installed WSL on your Windows machine, here are the steps to update WSL, install necessary packages, clone and compile:
+
+1. **Update WSL:** Before installing any packages or applications, it's important to make sure that your WSL installation is up to date. To do this, open the Command Prompt and type `wsl --update` to update to the latest version.
+
+2. **Install required packages:** Depending on what you want to do with WSL, you may need to install additional packages. For example, to compile AREG SDK from source code, you'll need to install build-essentials. To install packages, use the package manager for your Linux distribution. For Ubuntu, this is `apt-get`.
+
+3. **Clone the code:** You'll need to clone AREG SDK from a repository. This can be done using Git. Once you've cloned the code, navigate to the appropriate directory to build the software.
+
+4. **Compile the code:** You can compile the code using `make` or `cmake`, and `GCC` or `LLVM` compilers.
+
+By following these steps, you can use WSL to develop and test software on your Windows machine, without having to switch to a different operating system or set up a separate virtual machine. The next are instructions how to install Ubuntu Linux distribution, troubleshooting when run updates, installing build packages, cloning and compilation of [AREG SDK](https://github.com/aregtech/areg-sdk/).
 
 ---
 
 ## Install Linux distribution
 
-The Windows Subsystem for Linux (WSL) lets developers install a Linux distribution (such as Ubuntu, OpenSUSE, Kali, Debian, Arch Linux, etc) and use Linux applications, utilities, and Bash command-line tools directly on Windows (Windows 10 version 2004 and higher).
-
-The steps by step manual installation of WSL is described [here](https://learn.microsoft.com/en-us/windows/wsl/install-manual). We assume that you already have installed WSL on your machine, so that here is step by step description of updating WSL, installing required packages, cloning and compiling.
-
-> 💡 During the installation of WSL you may need to restart your PC several times.
+The Windows Subsystem for Linux (WSL) lets developers install a Linux distribution. The steps by step manual installation of WSL is described [_here_](https://learn.microsoft.com/en-us/windows/wsl/install-manual).
 
 ### Install WSL2
 
-You might want to update your current WSL version to the latest. Open Windows Terminal with Administration rights and type this in command line to use WSL2 version:
+You might want to update your current WSL version to the latest. Open Windows Command Prompt with Administration rights and type this in command line to use WSL2 version:
 ```batch
 wsl --install --web-download
 wsl --set-default-version 2
@@ -22,7 +32,7 @@ wsl --set-default-version 2
 
 ### Install Linux distribution
 
-Multiple Linux distros are possible to install using WSL, check the list of available distros [here](https://learn.microsoft.com/en-us/windows/wsl/install-manual). Here we focus on installing Ubuntu. Open Windows Terminal with Administration rights and type this in command line to install Ubuntu:
+Multiple Linux distributions are possible to install using WSL, check the list of available distributions [_here_](https://learn.microsoft.com/en-us/windows/wsl/install-manual). In this manual we focus on installing Ubuntu. Open Windows Command Prompt with Administration rights and type this in command line to install Ubuntu:
 ```batch
 wsl --install -d ubuntu
 ```
@@ -42,17 +52,20 @@ An example of the Ubuntu version:
 
 ### Update Linux distribution
 
-After you install a Linux distribution, such as Ubuntu, it's a good idea to update it. To do so, open the Terminal and type the following command to run the update:
+After installing Ubuntu Linux, run the update. Open the WSL Terminal and type the following command to run the update:
 ```batch
 sudo apt-get update | sudo apt-get upgrade
 ```
-You may fail running update. If so, follow next chapter.
+
+> 💡 **You may fail running update. If so, follow next _troubleshooting_ chapter.**
 
 ---
 
 ## Troubleshooting WSL update
 
-Follow this chapter, in case if you run `sudo apt-get update` in WSL and it fails with message like these:
+In case if you run `sudo apt-get update` in WSL and it fails, follow the instructions. Otherwise, escape this chapter and follow next chapter of installing build packages.
+
+During update of Ubuntu Linux, it may fail with following messages:
 ```
 W: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/jammy/InRelease  Temporary failure resolving 'archive.ubuntu.com'
 W: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/jammy-updates/InRelease  Temporary failure resolving 'archive.ubuntu.com'
@@ -60,16 +73,15 @@ W: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/jammy-backports/InRele
 W: Failed to fetch http://security.ubuntu.com/ubuntu/dists/jammy-security/InRelease  Temporary failure resolving 'security.ubuntu.com'
 W: Some index files failed to download. They have been ignored, or old ones used instead.
 ```
-If you succeeded the update, you don't nee this chapter and can move to the next step.
 
-To avoid this message, you should update `/etc/resolv.conf` file, which contains following data when you run `cat /etc/resolv.conf`
+To succeed the update, make changes in `/etc/resolv.conf` file, which contains following data when run `cat /etc/resolv.conf`
 ```
 # This file was automatically generated by WSL. To stop automatic generation of this file, add the following entry to /etc/wsl.conf:
 # [network]
 # generateResolvConf = false
 nameserver 172.23.112.1
 ```
-Here we need to change the `nameserver 172.23.112.1` data to indicate other DNS. To do so, follow these steps:
+In order to succeed, you need to change the `nameserver 172.23.112.1` data to set other DNS IP-address. To do so, follow these steps:
 
 **Step 1:** Open the `/etc/resolv.conf` file to edit:
 ```batch
@@ -77,7 +89,7 @@ sudo vim /etc/resolv.conf
 ```
 > 💡 If you edit in `vim`, press `i` key to be in _insert_ mode and make changes.
 
-**Step 2:** Change the `nameserver` value to `8.8.8.8` (Google DNS):
+**Step 2:** Change the `nameserver` value to `8.8.8.8` (_Google DNS_):
 ```
 # This file was automatically generated by WSL. To stop automatic generation of this file, add the following entry to /etc/wsl.conf:
 # [network]
@@ -86,34 +98,35 @@ nameserver 8.8.8.8
 ```
 
 **Step 3:** Save the changes:
-Save the changes. If you edit in `vim`, press `Esc` key then type `:wq` and press `Enter`.
+If you edit in `vim`, press `Esc` key then type `:wq` and press `Enter`.
 
 **Step 4:** Make updates:
-Now you should be able to make the changes. Type in Terminal following command:
+Now you should be able to update by typing following command in WSL Terminal:
 ```batch
 sudo apt-get update | sudo apt-get upgrade
 ```
 
-You should now succeed to run updates. if not, try some [other](https://learn.microsoft.com/en-us/windows/wsl/troubleshooting#wsl-has-no-network-connectivity-once-connected-to-a-vpn) way to solve your problem.
+If you failed to run update, try some [_other_](https://learn.microsoft.com/en-us/windows/wsl/troubleshooting#wsl-has-no-network-connectivity-once-connected-to-a-vpn) way to solve problem.
 
 ---
 
 ## Install build tools in WSL
 
-To compile the AREG SDK you should have C++ compilers, dependent libraries, Make and CMake packages in WSL. By default they are not existing. To install missed packages, type following command in WSL Terminal:
+To compile the AREG SDK you should have C++ compilers, dependent libraries, `Make` and `CMake` packages in WSL. By default they are not existing. To install missed packages, type following command in WSL Terminal:
 ```batch
 sudo apt-get install -y g++ clang gdb make cmake libncurses-dev
 ```
 
 Now you have all packages, required to compile AREG SDK in Windows Subsystem for Linux (WSL).
 
-> 💡 Check the packages availability at the Linux distribution web page. For example, in case of Ubuntu Linux search the packages by component name at [_Ubuntu Packages search_](https://packages.ubuntu.com/) page.
+> 💡 Check the packages availability at the Linux distribution web page. In case of Ubuntu Linux search the packages by component name at [_Ubuntu Packages search_](https://packages.ubuntu.com/) page.
 
 ---
 
 ## Clone AREG SDK in WSL
 
-To clone AREG SDK source, run following commands in your WSL Terminal:
+To clone AREG SDK source and dependent submodules, run following commands in your WSL Terminal:
+
 ```batch
 cd ~
 mkdir projects
@@ -126,13 +139,28 @@ cd areg-sdk
 
 ## Compile AREG SDK in WSL
 
-Now you have sources and tools to compile AREG SDK. The detailed description of compiling AREG SDK using `make` and `cmake` tools are described in [02. Software build](https://github.com/aregtech/areg-sdk/wiki/02.-Software-build). Here are demonstrated only some examples:
+After installing build tools, dependent libraries and having source codes, you should be able to compile and run applications without problems. The detailed description of compiling AREG SDK using `make` and `cmake` tools are described in [02. Software build](https://github.com/aregtech/areg-sdk/wiki/02.-Software-build). Here are demonstrated some simple examples:
 
-**Example 1:** Make a build with `cmake`, `LLVM` compilers and AREG extended features.
+**Example 1:** Make a build with `cmake`, `Clang` compilers and AREG extended features.
 ```
 cmake -B ./build -DAREG_COMPILER_FAMILY=llvm -DAREG_BUILD_TYPE=Release -DAREG_ENABLE_EXT:BOOL=ON
 cmake --build build -j 8
 ```
+
+**Example 2:** Make a `Debug` build with `cmake`, `GCC` compilersand AREG extended features.
+```batch
+cmake -B ./build -DAREG_COMPILER_FAMILY=gnu -DAREG_BUILD_TYPE=Debug -DAREG_ENABLE_EXT:BOOL=ON
+cmake --build build
+```
+
+**Example 3:** Make a build with `make`, `GCC` compilers and AREG extended features.
+```batch
+make AREG_COMPILER_FAMILY=gnu AREG_ENABLE_EXT=1 -j 10
+```
+
+---
+
+## Run applications
 
 When compilation finished, you should be able to run applications. For example, type in WSL Terminal this
 ```bash
@@ -150,13 +178,4 @@ A Demo to demonstrate simple request, response and broadcast ...
 Exit application, check the logs for details!
 ```
 
-**Example 2:** Make a `Debug` build with `cmake`, `GCC` compilersand AREG extended features.
-```batch
-cmake -B ./build -DAREG_COMPILER_FAMILY=gnu -DAREG_BUILD_TYPE=Debug -DAREG_ENABLE_EXT:BOOL=ON
-cmake --build build
-```
-
-**Example 3:** Make a build with `make`, `GCC` compilers and AREG extended features.
-```batch
-make AREG_COMPILER_FAMILY=gnu AREG_ENABLE_EXT=1 -j 10
-```
+---
