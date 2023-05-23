@@ -38,3 +38,4 @@ The Wiki pages serve as comprehensive resources, providing detailed descriptions
     - [Log Activation and Deactivation](https://github.com/aregtech/areg-sdk/wiki/05.-AREG-Logging-System#log-activation-and-deactivation)
     - [Scopes and Logs](https://github.com/aregtech/areg-sdk/wiki/05.-AREG-Logging-System#scopes-and-logs)
     - [Logging Configuration](https://github.com/aregtech/areg-sdk/wiki/05.-AREG-Logging-System#logging-configuration)
+    - [Logging Syntax](https://github.com/aregtech/areg-sdk/wiki/05.-AREG-Logging-System#logging-syntax)
