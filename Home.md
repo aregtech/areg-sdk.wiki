@@ -21,7 +21,7 @@ The Wiki pages serve as comprehensive resources, providing detailed descriptions
     - [Build with IDEs](https://github.com/aregtech/areg-sdk/wiki/02.-Software-build#build-with-ides)
 3. [Preprocessor define symbols](https://github.com/aregtech/areg-sdk/wiki/03.-Preprocessor-define-symbols)
     - [POSIX define](https://github.com/aregtech/areg-sdk/wiki/03.-Preprocessor-define-symbols#posix-define)
-    - [Windows define](https://github.com/aregtech/areg-sdk/wiki/03.-Preprocessor-define-symbols#windows-define)
+    - [WINDOWS define](https://github.com/aregtech/areg-sdk/wiki/03.-Preprocessor-define-symbols#windows-define)
     - [DEBUG and NDEBUG](https://github.com/aregtech/areg-sdk/wiki/03.-Preprocessor-define-symbols#debug-and-ndebug-defines)
     - [EXP_AREG_DLL and EXP_AREG_LIB](https://github.com/aregtech/areg-sdk/wiki/03.-Preprocessor-define-symbols#exp_areg_dll-and-exp_areg_lib-defines)
     - [IMP_AREG_DLL and IMP_AREG_LIB](https://github.com/aregtech/areg-sdk/wiki/03.-Preprocessor-define-symbols#imp_areg_dll-and-imp_areg_lib-defines)
