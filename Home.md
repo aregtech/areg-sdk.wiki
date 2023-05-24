@@ -25,7 +25,7 @@ The Wiki pages serve as comprehensive resources, providing detailed descriptions
     - [DEBUG and NDEBUG](https://github.com/aregtech/areg-sdk/wiki/03.-Preprocessor-define-symbols#debug-and-ndebug-defines)
     - [EXP_AREG_DLL and EXP_AREG_LIB](https://github.com/aregtech/areg-sdk/wiki/03.-Preprocessor-define-symbols#exp_areg_dll-and-exp_areg_lib-defines)
     - [IMP_AREG_DLL and IMP_AREG_LIB](https://github.com/aregtech/areg-sdk/wiki/03.-Preprocessor-define-symbols#imp_areg_dll-and-imp_areg_lib-defines)
-    - [ENABLE_TRACES](https://github.com/aregtech/areg-sdk/wiki/03.-Preprocessor-define-symbols#enable_traces-define)
+    - [AREG_LOGS](https://github.com/aregtech/areg-sdk/wiki/03.-Preprocessor-define-symbols#areg_logs-define)
 4. [Compile with Windows Subsystem for Linux (WSL)](https://github.com/aregtech/areg-sdk/wiki/04.-Compile-with-Windows-Subsystem-for-Linux-(WSL))
     - [Install Linux distribution](https://github.com/aregtech/areg-sdk/wiki/04.-Compile-with-Windows-Subsystem-for-Linux-(WSL)#install-linux-distribution)
     - [Troubleshooting WSL update](https://github.com/aregtech/areg-sdk/wiki/04.-Compile-with-Windows-Subsystem-for-Linux-(WSL)#troubleshooting-wsl-update)
