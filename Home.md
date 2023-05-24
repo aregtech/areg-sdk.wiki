@@ -39,3 +39,8 @@ The Wiki pages serve as comprehensive resources, providing detailed descriptions
     - [Scopes and Logs](https://github.com/aregtech/areg-sdk/wiki/05.-AREG-Logging-System#scopes-and-logs)
     - [Logging Configuration](https://github.com/aregtech/areg-sdk/wiki/05.-AREG-Logging-System#logging-configuration)
     - [Logging Syntax](https://github.com/aregtech/areg-sdk/wiki/05.-AREG-Logging-System#logging-syntax)
+6. [AREG Multicast Router](https://github.com/aregtech/areg-sdk/wiki/06.-Message-Router)
+    - [Router Setup](https://github.com/aregtech/areg-sdk/wiki/06.-Message-Router#router-setup)
+    - [Router Configuration](https://github.com/aregtech/areg-sdk/wiki/06.-Message-Router#router-configuration)
+    - [Connection Initialization](https://github.com/aregtech/areg-sdk/wiki/06.-Message-Router#connection-initialization)
+7. [Persistence Syntax](https://github.com/aregtech/areg-sdk/wiki/08.-Persistence-Syntax)
