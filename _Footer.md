@@ -1,0 +1,1 @@
+Copyright © Aregtech, www.aregtech.com, email: info[at]aregtech.com
