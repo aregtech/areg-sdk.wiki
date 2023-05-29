@@ -6,7 +6,7 @@
 4. [Build with WSL](https://github.com/aregtech/areg-sdk/wiki/04.-Build-with-Windows-Subsystem-for-Linux-(WSL))
 5. [AREG Logging System](https://github.com/aregtech/areg-sdk/wiki/05.-AREG-Logging-System)
 6. [AREG Multicast Router](https://github.com/aregtech/areg-sdk/wiki/06.-Message-Router)
-7. [Persistence Syntax](https://github.com/aregtech/areg-sdk/wiki/08.-Persistence-Syntax)
+7. [Persistence Syntax](https://github.com/aregtech/areg-sdk/wiki/07.-Persistence-Syntax)
 
 ---
 
