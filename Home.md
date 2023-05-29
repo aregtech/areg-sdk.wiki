@@ -31,7 +31,7 @@ The Wiki pages serve as comprehensive resources, providing detailed descriptions
     - [Install Linux distribution](https://github.com/aregtech/areg-sdk/wiki/04.-Build-with-Windows-Subsystem-for-Linux-(WSL)#install-linux-distribution)
     - [Troubleshooting WSL update](https://github.com/aregtech/areg-sdk/wiki/04.-Build-with-Windows-Subsystem-for-Linux-(WSL)#troubleshooting-wsl-update)
     - [Install build tools in WSL](https://github.com/aregtech/areg-sdk/wiki/04.-Build-with-Windows-Subsystem-for-Linux-(WSL)#install-build-tools-in-wsl)
-    - [Clone AREG SDK in WSL](https://github.com/aregtech/areg-sdk/wiki/04.-Build-with-Windows-Subsystem-for-Linux-(WSL)#clone-areg-sdk-in-wsl)
+    - [AREG SDK clone in WSL](https://github.com/aregtech/areg-sdk/wiki/04.-Build-with-Windows-Subsystem-for-Linux-(WSL)#areg-sdk-clone-in-wsl)
     - [Compile AREG SDK in WSL](https://github.com/aregtech/areg-sdk/wiki/04.-Build-with-Windows-Subsystem-for-Linux-(WSL)#compile-areg-sdk-in-wsl)
     - [Run applications](https://github.com/aregtech/areg-sdk/wiki/04.-Build-with-Windows-Subsystem-for-Linux-(WSL)#run-applications)
 5. [AREG Logging System](https://github.com/aregtech/areg-sdk/wiki/05.-AREG-Logging-System)
