@@ -7,6 +7,7 @@
 5. [AREG Logging System](https://github.com/aregtech/areg-sdk/wiki/05.-AREG-Logging-System)
 6. [AREG Multicast Router](https://github.com/aregtech/areg-sdk/wiki/06.-Message-Router)
 7. [Persistence Syntax](https://github.com/aregtech/areg-sdk/wiki/07.-Persistence-Syntax)
+8. [Setup a Project](https://github.com/aregtech/areg-sdk/wiki/08.-Setup-a-project)
 
 ---
 
