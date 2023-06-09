@@ -45,5 +45,8 @@ The Wiki pages serve as comprehensive resources, providing detailed descriptions
     - [Router Configuration](https://github.com/aregtech/areg-sdk/wiki/06.-Message-Router#router-configuration)
     - [Connection Initialization](https://github.com/aregtech/areg-sdk/wiki/06.-Message-Router#connection-initialization)
 7. [Persistence Syntax](https://github.com/aregtech/areg-sdk/wiki/07.-Persistence-Syntax)
+8. [Setup a Project](https://github.com/aregtech/areg-sdk/wiki/08.-Setup-a-project)
+    - [Integration Guide of AREG Framework](https://github.com/aregtech/areg-sdk/wiki/08.-Setup-a-project#integration-guide-of-areg-framework)
+    - [Demo Project](https://github.com/aregtech/areg-sdk/wiki/08.-Setup-a-project#demo-project)
 
 ---
