@@ -3,7 +3,7 @@
   <br /><br /><strong>AREG SDK pages</strong>
 </h1>
 
-**AREG (Automated Real-time Event Grid) Framework** is a cutting-edge interface-centric solution designed to facilitate real-time asynchronous communication in distributed and mist-computing environments. This framework enables connected Things to interact and offer services, functioning akin to lightweight distributed servers. The communication engine powering the AREG Software Development Kit (SDK) is built upon the Object Remote Procedure Call (ORPC) protocol. At the heart of the AREG SDK lies the AREG Framework, which comprises various software components and tools.
+[**AREG (Automated Real-time Event Grid) Framework**](https://github.com/aregtech/areg-sdk) is a cutting-edge interface-centric solution designed to facilitate real-time asynchronous communication in distributed and mist-computing environments. This framework enables connected Things to interact and offer services, functioning akin to lightweight distributed servers. The communication engine powering the AREG Software Development Kit (SDK) is built upon the Object Remote Procedure Call (ORPC) protocol. At the heart of the AREG SDK lies the AREG Framework, which comprises various software components and tools.
 
 The Wiki pages serve as comprehensive resources, providing detailed descriptions of the AREG SDK framework, along with practical examples and a range of accompanying tools.
 
