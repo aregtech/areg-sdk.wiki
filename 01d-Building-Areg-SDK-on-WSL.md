@@ -43,7 +43,7 @@ wsl --install -d ubuntu
 sudo apt-get update && sudo apt-get install -y git cmake build-essential clang libncurses-dev openjdk-17-jre
 git clone https://github.com/aregtech/areg-sdk.git
 cd areg-sdk
-cmake -B ./build && cmake --build ./build -j
+cmake -B ./build && cmake --build ./build -j20
 ```
 
 **Binaries location:**
@@ -202,7 +202,7 @@ cd /mnt/c/projects/areg-sdk
 
 ```bash
 cmake -B ./build
-cmake --build ./build -j
+cmake --build ./build -j20
 ```
 
 **Expected output:**
@@ -226,7 +226,7 @@ cmake --build ./build -j
 
 ```bash
 cmake -B ./build -DAREG_COMPILER_FAMILY=llvm -DAREG_BUILD_TYPE=Release
-cmake --build ./build -j
+cmake --build ./build -j20
 ```
 
 **Verify compiler used:**
@@ -278,7 +278,7 @@ cmake -B ./build -DAREG_PROCESSOR=x86 -DAREG_COMPILER_FAMILY=llvm
 **3. Build:**
 
 ```bash
-cmake --build ./build -j
+cmake --build ./build -j20
 ```
 
 **4. Verify binary architecture:**
@@ -334,7 +334,7 @@ cmake -B ./build -DAREG_PROCESSOR=arm -DAREG_COMPILER_FAMILY=gnu
 **3. Build:**
 
 ```bash
-cmake --build ./build -j
+cmake --build ./build -j20
 ```
 
 **4. Verify:**
@@ -367,7 +367,7 @@ cmake -B ./build -DAREG_PROCESSOR=aarch64 -DAREG_COMPILER_FAMILY=gnu
 **3. Build:**
 
 ```bash
-cmake --build ./build -j
+cmake --build ./build -j20
 ```
 
 **4. Verify:**
