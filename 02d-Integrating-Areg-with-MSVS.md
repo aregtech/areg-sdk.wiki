@@ -250,7 +250,7 @@ Hello from Areg SDK!
 > [!TIP]
 > For detailed vcpkg setup, see [Installing Areg SDK with vcpkg](./02e-cmake-vcpkg.md).
 
-<div align="right"><kbd><a href="#integration-methods">↑ Back to methods ↑</a></kbd></div>
+<div align="right"><kbd><a href="#table-of-contents">↑ Back to top ↑</a></kbd></div>
 
 ---
 
@@ -278,7 +278,6 @@ git init
 #### Step 2: Add Areg SDK Submodule
 
 **Create `.gitmodules` file:**
-
 ```ini
 [submodule "areg-sdk"]
     path = areg-sdk
@@ -286,14 +285,12 @@ git init
 ```
 
 **Initialize submodule:**
-
 ```powershell
 git submodule update --init --recursive
 git submodule update --remote --recursive
 ```
 
 **Verify:**
-
 ```powershell
 dir areg-sdk
 ```
@@ -303,7 +300,6 @@ Should show Areg SDK directory structure.
 #### Step 3: Configure Project Files
 
 **Copy configuration file:**
-
 ```powershell
 copy areg-sdk\msvc_setup.props .\msvc_setup.props
 ```
@@ -311,7 +307,6 @@ copy areg-sdk\msvc_setup.props .\msvc_setup.props
 **Edit `msvc_setup.props`:**
 
 Open in text editor and update `<AregSdkRoot>`:
-
 ```xml
 <AregSdkRoot>$(SolutionDir)areg-sdk\</AregSdkRoot>
 ```
@@ -324,7 +319,6 @@ Open in text editor and update `<AregSdkRoot>`:
 #### Step 4: Create Visual Studio Solution
 
 **Create new solution:**
-
 1. Open Visual Studio
 2. **File → New → Project**
 3. Select **Console App**
@@ -332,7 +326,6 @@ Open in text editor and update `<AregSdkRoot>`:
 5. Click **Create**
 
 **Add Areg projects to solution:**
-
 1. Right-click solution → **Add → Existing Project**
 2. Navigate to `areg-sdk\framework\areg\`
 3. Select `areg.vcxproj`
@@ -354,7 +347,6 @@ Open in text editor and update `<AregSdkRoot>`:
 6. Optionally add: `$(SolutionDir)areg-sdk\thirdparty`
 
 **Add preprocessor definitions:**
-
 1. Navigate to **C/C++ → Preprocessor → Preprocessor Definitions**
 2. Add one of:
    - `IMPORT_SHARED_SYMBOLS` (for DLL - default)
@@ -423,7 +415,7 @@ Hello from Areg SDK!
 git submodule update --remote --recursive
 ```
 
-<div align="right"><kbd><a href="#integration-methods">↑ Back to methods ↑</a></kbd></div>
+<div align="right"><kbd><a href="#table-of-contents">↑ Back to top ↑</a></kbd></div>
 
 ---
 
@@ -558,24 +550,19 @@ echo Service interfaces generated
 
 ### vcpkg Integration Not Working
 
-**Problem:** Visual Studio doesn't find Areg SDK headers after vcpkg installation.
-
-**Solution:**
-
-**1. Verify integration:**
+**Problem:** Visual Studio doesn't find Areg SDK headers after vcpkg installation.  
+**Solution:**  
+*1. Verify integration:*
 ```powershell
 vcpkg integrate install
 ```
-
-**2. Restart Visual Studio**
-
-**3. Check integration status:**
+*2. Restart Visual Studio*  
+*3. Check integration status:*
 ```powershell
 vcpkg integrate remove
 vcpkg integrate install
 ```
-
-**4. Verify package installation:**
+*4. Verify package installation:*
 ```powershell
 vcpkg list | findstr areg
 ```
@@ -584,15 +571,12 @@ vcpkg list | findstr areg
 
 ### Build Fails with "Cannot open include file"
 
-**Problem:** Error C1083: Cannot open include file: 'areg/base/String.hpp'
-
-**Solution:**
-
-**For vcpkg method:**
+**Problem:** Error C1083: Cannot open include file: 'areg/base/String.hpp'  
+**Solution:**  
+*For vcpkg method:*
 - Ensure vcpkg integration is active
 - Restart Visual Studio
-
-**For submodule method:**
+*For submodule method:*
 1. Check **Additional Include Directories** contains `$(AregFramework)`
 2. Verify `msvc_setup.props` is properly configured
 3. Check `<AregSdkRoot>` path in `msvc_setup.props`
@@ -601,28 +585,22 @@ vcpkg list | findstr areg
 
 ### Linker Error LNK2019
 
-**Problem:** Unresolved external symbol errors.
-
-**Solution:**
-
-**1. Add library linkage:**
-
+**Problem:** Unresolved external symbol errors.  
+**Solution:**  
+*1. Add library linkage:*  
 Either use pragma in code:
 ```cpp
 #pragma comment(lib, "areg")
 ```
-
 Or add to project settings:
 - **Linker → Input → Additional Dependencies**
 - Add: `areg.lib`
 
-**2. Check preprocessor definitions:**
-
+*2. Check preprocessor definitions:*  
 Ensure one of these is defined:
 - `IMPORT_SHARED_SYMBOLS` (for DLL)
 - `IMPORT_STATIC_SYMBOLS` (for static lib)
-
-**3. Verify project dependency:**
+*3. Verify project dependency:*
 - Right-click project → **Build Dependencies → Project Dependencies**
 - Check `areg` is selected
 
@@ -630,15 +608,12 @@ Ensure one of these is defined:
 
 ### Wrong Platform Built
 
-**Problem:** Built for x86 when x64 was needed.
-
-**Solution:**
-
-**In Visual Studio:**
+**Problem:** Built for x86 when x64 was needed.  
+**Solution:**  
+*In Visual Studio:*
 1. Select platform from toolbar: **x64** or **Win32**
 2. **Build → Rebuild Solution**
-
-**With MSBuild:**
+*With MSBuild:*
 ```powershell
 msbuild /p:Platform=x64 MyAregApp.sln
 ```
@@ -647,19 +622,15 @@ msbuild /p:Platform=x64 MyAregApp.sln
 
 ### Java Not Found
 
-**Problem:** Code generation fails with "Java is not recognized".
-
-**Solution:**
-
-**1. Install Java 17+:**
+**Problem:** Code generation fails with "Java is not recognized".  
+**Solution:**  
+*1. Install Java 17+:*
 - Download from [Adoptium](https://adoptium.net/)
-
-**2. Verify installation:**
+*2. Verify installation:*
 ```powershell
 java -version
 ```
-
-**3. Add to PATH if needed:**
+*3. Add to PATH if needed:*
 ```powershell
 $env:PATH += ";C:\Program Files\Java\jdk-17\bin"
 ```
@@ -668,10 +639,8 @@ $env:PATH += ";C:\Program Files\Java\jdk-17\bin"
 
 ### Submodule Not Updating
 
-**Problem:** Areg SDK submodule shows old version.
-
-**Solution:**
-
+**Problem:** Areg SDK submodule shows old version.  
+**Solution:**  
 ```powershell
 git submodule update --remote --recursive
 git submodule foreach git pull origin master
@@ -681,21 +650,18 @@ git submodule foreach git pull origin master
 
 ### MSBuild Options Not Applied
 
-**Problem:** `AregLogs=0` specified but logging still enabled.
-
-**Solution:**
-
-**Ensure correct syntax:**
+**Problem:** `AregLogs=0` specified but logging still enabled.  
+**Solution:**  
+*Ensure correct syntax:*
 ```powershell
 msbuild /m /p:AregLogs=0 MyAregApp.sln
 ```
-
-**Not:**
+*Not:*
 ```powershell
 msbuild /m /property:AregLogs=0  # Wrong
 ```
 
-**Check property file:**
+**Check property file:**  
 Verify `msvc_setup.props` doesn't override command-line options.
 
 <div align="right"><kbd><a href="#table-of-contents">↑ Back to top ↑</a></kbd></div>
@@ -720,4 +686,4 @@ Verify `msvc_setup.props` doesn't override command-line options.
 **Help:**
 For questions, open a [discussion](https://github.com/aregtech/areg-sdk/discussions) or [issue](https://github.com/aregtech/areg-sdk/issues) on GitHub.
 
-<div align="right"><kbd><a href="#cmake-functions">↑ Back to functions ↑</a></kbd></div>
+<div align="right"><kbd><a href="#table-of-contents">↑ Back to top ↑</a></kbd></div>
