@@ -595,17 +595,14 @@ macro_declare_executable(myapp main.cpp)
 
 ### CMake Cannot Find Areg Package
 
-**Problem:** `find_package(areg CONFIG REQUIRED)` fails.
-
-**Solution:**
-
-**For vcpkg:**
+**Problem:** `find_package(areg CONFIG REQUIRED)` fails.  
+**Solution:**  
+*For vcpkg:*
 ```bash
 # Ensure toolchain file is set
 cmake -B ./build -DCMAKE_TOOLCHAIN_FILE=<vcpkg-root>/scripts/buildsystems/vcpkg.cmake
 ```
-
-**For system installation:**
+*For system installation:*
 ```bash
 # Specify installation prefix
 cmake -B ./build -DCMAKE_PREFIX_PATH=/opt/areg
@@ -615,16 +612,13 @@ cmake -B ./build -DCMAKE_PREFIX_PATH=/opt/areg
 
 ### FetchContent Download Fails
 
-**Problem:** Cannot download from GitHub.
-
-**Solution:**
-
-**Check network:**
+**Problem:** Cannot download from GitHub.  
+**Solution:**  
+*Check network:*
 ```bash
 ping github.com
 ```
-
-**Use local copy:**
+*Use local copy:*
 ```cmake
 FetchContent_Declare(areg-sdk
     SOURCE_DIR "/path/to/local/areg-sdk")
@@ -635,10 +629,8 @@ FetchContent_MakeAvailable(areg-sdk)
 
 ### Submodule Not Updating
 
-**Problem:** Git submodule shows outdated code.
-
+**Problem:** Git submodule shows outdated code.  
 **Solution:**
-
 ```bash
 git submodule update --remote --recursive
 git submodule foreach git pull origin master
@@ -648,19 +640,16 @@ git submodule foreach git pull origin master
 
 ### Build Fails with "Java not found"
 
-**Problem:** Code generator requires Java but it's not found.
-
-**Solution:**
-
-**Install Java 17+:**
+**Problem:** Code generator requires Java but it's not found.  
+**Solution:**  
+*Install Java 17+:*
 ```bash
 # Ubuntu/Debian
 sudo apt-get install openjdk-17-jre
 
 # Or download from https://adoptium.net/
 ```
-
-**Verify:**
+*Verify:*
 ```bash
 java -version  # Should show version 17+
 ```
@@ -669,16 +658,13 @@ java -version  # Should show version 17+
 
 ### Linking Errors
 
-**Problem:** Undefined reference to Areg symbols.
-
-**Solution:**
-
-**Ensure proper linking:**
+**Problem:** Undefined reference to Areg symbols.  
+**Solution:**  
+*Ensure proper linking:*
 ```cmake
 target_link_libraries(myapp PRIVATE areg::areg)
 ```
-
-**Not this:**
+*Not this:*
 ```cmake
 target_link_libraries(myapp areg)  # Wrong - missing namespace
 ```
@@ -687,26 +673,21 @@ target_link_libraries(myapp areg)  # Wrong - missing namespace
 
 ### Wrong Architecture Built
 
-**Problem:** Built for x64 when x86 was needed.
-
+**Problem:** Built for x64 when x86 was needed.  
 **Solution:**
-
 ```bash
 # Explicitly specify architecture
 cmake -B ./build -DAREG_PROCESSOR=x86
 ```
-
 **Or use toolchain file for cross-compilation.**
 
 ---
 
 ### Options Not Applied
 
-**Problem:** `AREG_BUILD_EXAMPLES=OFF` but examples still build.
-
-**Solution:**
-
-**Set options BEFORE fetching:**
+**Problem:** `AREG_BUILD_EXAMPLES=OFF` but examples still build.  
+**Solution:**  
+*Set options BEFORE fetching:*
 ```cmake
 # Correct order
 option(AREG_BUILD_EXAMPLES "Build examples" OFF)
