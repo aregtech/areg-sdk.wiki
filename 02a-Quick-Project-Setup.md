@@ -261,7 +261,7 @@ Choose between multithreading and multiprocessing based on your architecture.
 ```
 
 > [!IMPORTANT]
-> For inter-process communication, you need `mtrouter` running. See [Message Router Setup](#message-router-setup).
+> For inter-process communication (IPC), `mtrouter` must be running. Start `mtrouter` before or after start provider and consumer processes. There is no starting order of processes. For network communication, configure `mtrouter` address in application configuration file (`areg.init`). By default, both processes communicate via `localhost`.
 
 ---
 
@@ -677,26 +677,14 @@ cmake --build ./build -j20
 
 ### Message Router Setup
 
-For **multiprocessing** projects, you can optionally use `mtrouter` for IPC:
-
-**Without mtrouter (default):**
-- Communication via local mechanisms (pipes, shared memory)
-- Works on same machine
-- No additional setup
-
-**With mtrouter (advanced):**
-- Centralized message routing
-- Network communication support
-- Distributed systems
-
+For **multiprocessing** projects, `mtrouter` is required for inter-process communication (IPC).  
 **Starting mtrouter:**
 ```bash
 # From Areg SDK or areg_hello build
 ./build/bin/mtrouter
 ```
 
-**Configuration:**
-See [Message Router Configuration](./03a-mtrouter.md) for details.
+Without `mtrouter`, multiprocessing applications will run as isolated multithreading applications - internal services work within each process, but public services cannot communicate across processes. For network communication across machines, configure mtrouter address in your application's configuration file. See [Areg SDK Multitarget Router (mtrouter) Guide](./03a-mtrouter.md) for details.
 
 > [!NOTE]
 > Multithreading projects do not need `mtrouter` - all communication is in-process.
