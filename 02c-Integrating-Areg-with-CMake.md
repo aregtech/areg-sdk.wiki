@@ -722,4 +722,4 @@ option(AREG_BUILD_EXAMPLES "Build examples" OFF)  # Too late
 **Help:**
 For questions, open a [discussion](https://github.com/aregtech/areg-sdk/discussions) or [issue](https://github.com/aregtech/areg-sdk/issues) on GitHub.
 
-<div align="right"><kbd><a href="#cmake-functions">↑ Back to functions ↑</a></kbd></div>
+<div align="right"><kbd><a href="#table-of-contents">↑ Back to top ↑</a></kbd></div>
