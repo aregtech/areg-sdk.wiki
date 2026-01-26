@@ -722,22 +722,21 @@ logger::*::port::tcpip    = 8282
     ldd /usr/local/tools/areg/logcollector
     # Verify libareg.so is found
     ```
-
     *If missing:*
         ```bash
         sudo cp ./product/build/.../lib/libareg.so /usr/lib/
         sudo ldconfig
         ```
 5. *Verify service file:*
-```bash
-cat /etc/systemd/system/logcollector.service
-# Check ExecStart path is correct
-```
+    ```bash
+    cat /etc/systemd/system/logcollector.service
+    # Check ExecStart path is correct
+    ```
 6. *Reload and restart:*
-```bash
-sudo systemctl daemon-reload
-sudo systemctl restart logcollector.service
-```
+    ```bash
+    sudo systemctl daemon-reload
+    sudo systemctl restart logcollector.service
+    ```
 
 ---
 
@@ -745,80 +744,62 @@ sudo systemctl restart logcollector.service
 
 **Problem:** Service fails to start in Services app  
 **Solution:**
-
 1. *Check Event Viewer:*
     1. `Win + R` → `eventvwr.msc`
     2. **Windows Logs → Application**
     3. Look for logcollector or logger.service errors
 
 2. *Verify binaries exist:*
-```powershell
-Test-Path "C:\Program Files\areg\tools\areg\logcollector.exe"
-Test-Path "C:\Program Files\areg\tools\areg\areg.dll"
-```
-
+    ```powershell
+    Test-Path "C:\Program Files\areg\tools\areg\logcollector.exe"
+    Test-Path "C:\Program Files\areg\tools\areg\areg.dll"
+    ```
 3. *Check service installation:*
-
-```powershell
-Get-Service "logger.service"
-# Should exist
-```
-
-**If not found, reinstall:**
-```powershell
-cd "C:\Program Files\areg\tools\areg"
-.\logcollector.exe --install
-```
-
-**4. Verify permissions:**
-
-Service must run with sufficient privileges.
-
-**5. Try manual start:**
-
-```powershell
-Start-Service "logger.service"
-# Check error message
-```
+    ```powershell
+    Get-Service "logger.service"
+    # Should exist
+    ```
+    **If not found, reinstall:**
+    ```powershell
+    cd "C:\Program Files\areg\tools\areg"
+    .\logcollector.exe --install
+    ```
+4. *Verify permissions:* Service must run with sufficient privileges.
+5. *Try manual start:*
+    ```powershell
+    Start-Service "logger.service"
+    # Check error message
+    ```
 
 ---
 
 ### Port Already in Use
 
-**Problem:** "Address already in use" error
-
+**Problem:** "Address already in use" error  
 **Solution:**
+1. *Check what's using the port:*
+    **Linux:**
+    ```bash
+    sudo lsof -i :8282
+    ```
+    **Windows:**
+    ```powershell
+    netstat -ano | findstr :8282
+    ```
 
-**1. Check what's using the port:**
-
-**Linux:**
-```bash
-sudo lsof -i :8282
-```
-
-**Windows:**
-```powershell
-netstat -ano | findstr :8282
-```
-
-**2. Kill conflicting process:**
-
-**Linux:**
-```bash
-sudo kill -9 <PID>
-```
-
-**Windows:**
-```powershell
-taskkill /PID <PID> /F
-```
-
-**3. Or change port:**
-
-Edit `areg.init`:
-```ini
-logger::*::port::tcpip = 9090
-```
+2. *Kill conflicting process:*
+    **Linux:**
+    ```bash
+    sudo kill -9 <PID>
+    ```
+    **Windows:**
+    ```powershell
+    taskkill /PID <PID> /F
+    ```
+3. *Or change port:* Edit `areg.init`:
+    ```ini
+    logger::*::port::tcpip = 9090
+    ```
 
 Restart service.
 
@@ -826,168 +807,127 @@ Restart service.
 
 ### Applications Cannot Connect
 
-**Problem:** Applications fail to connect to Log Collector
-
+**Problem:** Applications fail to connect to Log Collector  
 **Solution:**
-
-**1. Verify Log Collector is running:**
-
-**Linux:**
-```bash
-sudo systemctl status logcollector.service
-```
-
-**Windows:**
-```powershell
-Get-Service "logger.service"
-```
-
-**2. Check Log Collector is listening:**
-
-**Linux:**
-```bash
-sudo netstat -tlnp | grep 8282
-```
-
-**Windows:**
-```powershell
-netstat -ano | findstr :8282
-```
-
-**Should show LISTENING**
-
-**3. Test connectivity:**
-
-**Same machine:**
-```bash
-telnet 127.0.0.1 8282
-```
-
-**Different machine:**
-```bash
-telnet 192.168.1.100 8282
-```
-
-**4. Check application configuration:**
-
-```ini
-# In application's areg.init
-logger::*::address::tcpip = 127.0.0.1  # Must match Log Collector
-logger::*::port::tcpip    = 8282       # Must match Log Collector
-log::*::target = remote                # Must include remote
-```
-
-**5. Check firewall:**
-
-**Linux:**
-```bash
-sudo ufw allow 8282/tcp
-```
-
-**Windows:**
-```powershell
-New-NetFirewallRule -DisplayName "Log Collector" -Direction Inbound -Protocol TCP -LocalPort 8282 -Action Allow
-```
+1. *Verify Log Collector is running:*
+    **Linux:**
+    ```bash
+    sudo systemctl status logcollector.service
+    ```
+    **Windows:**
+    ```powershell
+    Get-Service "logger.service"
+    ```
+2. *Check Log Collector is listening:*
+    **Linux:**
+    ```bash
+    sudo netstat -tlnp | grep 8282
+    ```
+    **Windows:**
+    ```powershell
+    netstat -ano | findstr :8282
+    ```
+    Should show LISTENING
+3. *Test connectivity:*
+    **Same machine:**
+    ```bash
+    telnet 127.0.0.1 8282
+    ```
+    **Different machine:**
+    ```bash
+    telnet 192.168.1.100 8282
+    ```
+4. *Check application configuration:*
+    ```ini
+    # In application's areg.init
+    logger::*::address::tcpip = 127.0.0.1  # Must match Log Collector
+    logger::*::port::tcpip    = 8282       # Must match Log Collector
+    log::*::target = remote                # Must include remote
+    ```
+5. *Check firewall:*
+    **Linux:**
+    ```bash
+    sudo ufw allow 8282/tcp
+    ```
+    **Windows:**
+    ```powershell
+    New-NetFirewallRule -DisplayName "Log Collector" -Direction Inbound -Protocol TCP -LocalPort 8282 -Action Allow
+    ```
 
 ---
 
 ### Log Observers Cannot Connect
 
-**Problem:** Log Observer fails to connect to Log Collector
-
+**Problem:** Log Observer fails to connect to Log Collector  
 **Solution:**
-
-**Same steps as "Applications Cannot Connect" above.**
-
-**Additionally verify Log Observer configuration:**
-
-```ini
-# In logobserver's areg.init
-logger::*::address::tcpip = 127.0.0.1  # Log Collector address
-logger::*::port::tcpip    = 8282       # Log Collector port
-```
+  Same steps as "Applications Cannot Connect" above.  
+  Additionally verify Log Observer configuration:
+  ```ini
+  # In logobserver's areg.init
+  logger::*::address::tcpip = 127.0.0.1  # Log Collector address
+  logger::*::port::tcpip    = 8282       # Log Collector port
+  ```
 
 ---
 
 ### High Memory/CPU Usage
 
-**Problem:** Log Collector consuming excessive resources
-
+**Problem:** Log Collector consuming excessive resources  
 **Solution:**
-
-**1. Reduce log volume at source:**
-
-Configure applications to log less:
-
-```ini
-# In application's areg.init
-log::*::scope::* = WARN  # Only warnings and errors
-```
-
-**2. Disable Log Collector's own logging:**
-
-```ini
-log::logcollector::scope::* = NOTSET
-```
-
-**3. Monitor system resources:**
-
-**Linux:**
-```bash
-top -p $(pgrep logcollector)
-```
-
-**Windows:**
-```powershell
-Get-Process logcollector
-```
+1. *Reduce log volume at source:* Configure applications to log less:
+    ```ini
+    # In application's areg.init
+    log::*::scope::* = WARN  # Only warnings and errors
+    ```
+2. *Disable Log Collector's own logging:*
+    ```ini
+    log::logcollector::scope::* = NOTSET
+    ```
+3. *Monitor system resources:*
+    **Linux:**
+    ```bash
+    top -p $(pgrep logcollector)
+    ```
+    **Windows:**
+    ```powershell
+    Get-Process logcollector
+    ```
 
 ---
 
 ### Service Crashes or Stops Unexpectedly
 
-**Problem:** Service stops running
-
+**Problem:** Service stops running  
 **Solution:**
+1. *Check service logs:*
+    **Linux:**
+    ```bash
+    sudo journalctl -u logcollector.service -n 100
+    ```
+    **Windows:**
+    Event Viewer → Application logs
 
-**1. Check service logs:**
+2. *Verify auto-restart is configured:*  
+    **Linux service file should have:**
+    ```ini
+    [Service]
+    Restart=on-failure
+    RestartSec=5s
+    ```
+3. *Check system resources:*  
+    Ensure sufficient memory and disk space.
+4. *Review configuration:*
+    Invalid configuration can cause crashes.
+5. *Test in console mode:*
+    ```bash
+    # Stop service
+    sudo systemctl stop logcollector.service
 
-**Linux:**
-```bash
-sudo journalctl -u logcollector.service -n 100
-```
+    # Run in console
+    /usr/local/tools/areg/logcollector --console
 
-**Windows:**
-Event Viewer → Application logs
-
-**2. Verify auto-restart is configured:**
-
-**Linux service file should have:**
-```ini
-[Service]
-Restart=on-failure
-RestartSec=5s
-```
-
-**3. Check system resources:**
-
-Ensure sufficient memory and disk space.
-
-**4. Review configuration:**
-
-Invalid configuration can cause crashes.
-
-**5. Test in console mode:**
-
-```bash
-# Stop service
-sudo systemctl stop logcollector.service
-
-# Run in console
-/usr/local/tools/areg/logcollector --console
-
-# If works in console, issue is with service configuration
-```
+    # If works in console, issue is with service configuration
+    ```
 
 <div align="right"><kbd><a href="#table-of-contents">↑ Back to top ↑</a></kbd></div>
 
