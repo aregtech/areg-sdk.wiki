@@ -3,7 +3,7 @@
 The Multitarget Router enables inter-process and networked communication between Service Provider and Consumer nodes in distributed Areg SDK applications.
 
 > [!TIP]
-> For single-process multithreading applications, mtrouter is not required. See [Quick Project Setup](./02a-quick-project-setup.md) for creating projects.
+> For single-process multithreading applications, `mtrouter` is not required. See [Quick Project Setup](./02a-quick-project-setup.md) for creating projects.
 
 ---
 
